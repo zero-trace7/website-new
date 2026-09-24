@@ -140,6 +140,35 @@ export default function Footer() {
         </div>
       </div>
 
+      {/* Website credit — appears on every page via global Footer */}
+      <div className="border-t border-white/[.06]">
+        <div
+          dir="rtl"
+          lang="fa"
+          className="group max-w-7xl mx-auto px-4 py-4 flex flex-col items-center justify-center gap-1.5 text-center"
+        >
+          <span className="text-xs text-gray-500">
+            ساخته شده توسط
+          </span>
+          <p className="text-sm leading-relaxed text-gray-400 font-medium [font-feature-settings:'ss01'] flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1">
+            {['سید علی رضا سادات', 'مجتبی صفدری', 'مجتبی حسینی', 'ذکریا مومن زاده'].map(
+              (name, idx, arr) => (
+                <span key={name} className="inline-flex items-center">
+                  <span className="text-gray-300 transition-all duration-300 hover:text-primary-300 hover:drop-shadow-[0_0_8px_rgba(56,189,248,0.35)] cursor-default">
+                    {name}
+                  </span>
+                  {idx < arr.length - 1 && (
+                    <span className="text-gray-600 mr-1.5 select-none">
+                      {idx === arr.length - 2 ? 'و' : '،'}
+                    </span>
+                  )}
+                </span>
+              )
+            )}
+          </p>
+        </div>
+      </div>
+
       {/* Bottom bar */}
       <div className="border-t border-white/[.06]">
         <div className="max-w-7xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
