@@ -1,9 +1,14 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Mail, Award, GraduationCap, ChevronDown, Quote, UserRound } from 'lucide-react';
+import { Mail, Award, GraduationCap, ChevronDown, Quote, UserRound, ArrowLeft, ArrowRight } from 'lucide-react';
 import SectionTitle from '../components/SectionTitle.jsx';
 import Reveal from '../components/Reveal.jsx';
+import Seo from '../components/Seo.jsx';
 import { useApi } from '../hooks/useApi.js';
+import { teacherSlug } from '../utils/slug.js';
+import { pageSeo, organizationJsonLd } from '../utils/seo.js';
+import { SITE_URL, SCHOOL, absUrl } from '../config/site.js';
 
 // Sensible bilingual defaults so the section renders even before the admin
 // has entered data (or when the backend is offline). The admin dashboard
@@ -123,7 +128,14 @@ function TeacherCard({ teacher, isFa, colorIdx }) {
         )}
       </div>
 
-      <h3 className="text-lg font-bold text-body-strong mb-1">{name}</h3>
+      <h3 className="text-lg font-bold text-body-strong mb-1">
+        <Link
+          to={`/teachers/${teacherSlug(teacher)}`}
+          className="hover:text-primary-600 dark:hover:text-primary-300 transition-colors focus:outline-none focus-visible:underline"
+        >
+          {name}
+        </Link>
+      </h3>
       <p className="text-sm text-primary-600 dark:text-primary-300 font-medium mb-3">{subject}</p>
 
       {bio && (
@@ -166,6 +178,14 @@ function TeacherCard({ teacher, isFa, colorIdx }) {
             <span className="truncate max-w-[180px]">{teacher.email}</span>
           </a>
         )}
+
+        <Link
+          to={`/teachers/${teacherSlug(teacher)}`}
+          className="mt-4 inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-primary-600 dark:text-primary-300 hover:gap-2.5 transition-all"
+        >
+          {isFa ? 'مشاهده پروفایل' : 'View full profile'}
+          {isFa ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
+        </Link>
       </div>
     </div>
   );
@@ -188,8 +208,38 @@ export default function Teachers() {
 
   const list = (teachers && teachers.length > 0) ? teachers : defaults;
 
+  const seo = pageSeo('/teachers');
+  const itemListJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: seo.title,
+    url: absUrl('/teachers'),
+    inLanguage: 'fa',
+    about: { '@type': 'EducationalOrganization', name: SCHOOL.nameFa, url: SITE_URL },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: list
+        .filter((tch) => tch && tch.name)
+        .map((tch, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          url: absUrl(`/teachers/${teacherSlug(tch)}`),
+          name: tch.name,
+        })),
+    },
+  };
+
   return (
     <div>
+      <Seo
+        title={seo.title}
+        description={seo.description}
+        canonical={seo.canonical}
+        image={seo.image}
+        keywords={[SCHOOL.nameFa, SCHOOL.nameEn, 'کادر آموزشی', 'استادان', 'معلمان']}
+        jsonLd={[itemListJsonLd, organizationJsonLd()]}
+        lang={i18n.language}
+      />
       <div className="page-hero">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute -top-10 start-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-white/[.03]" />

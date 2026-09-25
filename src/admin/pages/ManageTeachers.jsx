@@ -86,6 +86,20 @@ export default function ManageTeachers() {
         <label className="form-label">Email</label>
         <input name="email" type="email" value={form.email || ''} onChange={onChange} className="form-input" />
       </div>
+      <div>
+        <label className="form-label">SEO URL slug (optional)</label>
+        <input
+          name="slug"
+          value={form.slug || ''}
+          onChange={onChange}
+          className="form-input"
+          placeholder="shir-hussain-burjgiwal"
+          dir="ltr"
+        />
+        <p className="text-xs text-body-muted mt-1">
+          آدرس صفحه معلم: /teachers/&lt;slug&gt; — در صورت خالی بودن به‌صورت خودکار ساخته می‌شود.
+        </p>
+      </div>
       <label className="flex items-center gap-2 cursor-pointer">
         <input type="checkbox" name="active" checked={form.active !== false} onChange={onChange} className="rounded" />
         <span className="text-sm font-medium text-body">{t('admin.active')}</span>

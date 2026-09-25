@@ -2,8 +2,11 @@ import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Tag, Clock, ArrowRight, ArrowLeft, Newspaper } from 'lucide-react';
 import Reveal from '../components/Reveal.jsx';
+import Seo from '../components/Seo.jsx';
 import { useApi } from '../hooks/useApi.js';
 import { findNewsDefault } from '../data/newsDefaults.js';
+import { absUrl, SCHOOL } from '../config/site.js';
+import { truncate, cleanText } from '../utils/seo.js';
 
 export default function NewsArticle() {
   const { t, i18n } = useTranslation();
@@ -37,6 +40,7 @@ export default function NewsArticle() {
   if (!item) {
     return (
       <div className="section">
+        <Seo title={`${t('news.notFoundTitle')} | ${SCHOOL.nameFa}`} noindex lang={i18n.language} />
         <div className="container max-w-xl text-center py-16">
           <div className="w-16 h-16 mx-auto mb-6 bg-surface-sunken rounded-2xl flex items-center justify-center">
             <Newspaper className="w-7 h-7 text-body-faint" />
@@ -56,8 +60,36 @@ export default function NewsArticle() {
     : (item.contentEn || item.content || item.excerptEn || item.excerpt || '');
   const paragraphs = String(content).split(/\n+/).filter((p) => p.trim());
 
+  const canonical = absUrl(`/news/${id}`);
+  const description = truncate(
+    (isFa ? item.excerpt : item.excerptEn || item.excerpt) || content,
+    200,
+  );
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: cleanText(title).slice(0, 110),
+    description,
+    url: canonical,
+    inLanguage: isFa ? 'fa' : 'en',
+    ...(item.image ? { image: item.image } : {}),
+    ...(item.publishDate ? { datePublished: new Date(item.publishDate).toISOString() } : {}),
+    ...(item.updatedAt ? { dateModified: new Date(item.updatedAt).toISOString() } : {}),
+    publisher: { '@type': 'Organization', name: SCHOOL.nameFa, url: absUrl('/') },
+    mainEntityOfPage: canonical,
+  };
+
   return (
     <div className="section">
+      <Seo
+        title={`${title} | ${SCHOOL.nameFa}`}
+        description={description}
+        canonical={canonical}
+        image={item.image}
+        type="article"
+        jsonLd={[articleJsonLd]}
+        lang={i18n.language}
+      />
       <article className="container max-w-3xl">
         <div className="mb-6">{BackButton}</div>
 

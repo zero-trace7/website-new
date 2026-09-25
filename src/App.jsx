@@ -9,6 +9,7 @@ import Home from './pages/Home.jsx';
 import About from './pages/About.jsx';
 import Programs from './pages/Programs.jsx';
 import Teachers from './pages/Teachers.jsx';
+import TeacherProfile from './pages/TeacherProfile.jsx';
 import News from './pages/News.jsx';
 import NewsArticle from './pages/NewsArticle.jsx';
 import Gallery from './pages/Gallery.jsx';
@@ -45,6 +46,7 @@ export default function App() {
             <Route path="/about" element={<About />} />
             <Route path="/programs" element={<Programs />} />
             <Route path="/teachers" element={<Teachers />} />
+            <Route path="/teachers/:slug" element={<TeacherProfile />} />
             <Route path="/news" element={<News />} />
             <Route path="/news/:id" element={<NewsArticle />} />
             <Route path="/gallery" element={<Gallery />} />
