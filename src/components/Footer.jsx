@@ -151,7 +151,7 @@ export default function Footer() {
             ساخته شده توسط
           </span>
           <p className="text-sm leading-relaxed text-gray-400 font-medium [font-feature-settings:'ss01'] flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1">
-            {['سید علی رضا سادات', 'مجتبی صفدری', 'مجتبی حسینی'].map(
+            {['سید علی رضا سادات', 'مجتبی حسینی', 'مجتبی صفدری','ذکریا مومن زاده'].map(
               (name, idx, arr) => (
                 <span key={name} className="inline-flex items-center">
                   <span className="text-gray-300 transition-all duration-300 hover:text-primary-300 hover:drop-shadow-[0_0_8px_rgba(56,189,248,0.35)] cursor-default">
