@@ -60,8 +60,8 @@ git push -u origin main
 
 | Variable | Value |
 |----------|-------|
-| `MONGODB_URI` | `mongodb+srv://robot97678_db_user:MyMongoDB2026%21Secure@cluster0.svgizrc.mongodb.net/arshs-website?appName=Cluster0` |
-| `JWT_SECRET` | `ArshsJwt$Secret#Kabul2024!XyZ987` |
+| `MONGODB_URI` | `mongodb+@cluster0.svgizrc.mongodb.net................?appName=Cluster0` |
+| `JWT_SECRET` | `ArshsJwt$Secret#...............!XyZ987` |
 | `FRONTEND_URL` | `https://your-app.vercel.app` |
 | `NODE_ENV` | `production` |
 
